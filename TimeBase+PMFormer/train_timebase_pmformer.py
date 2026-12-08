@@ -51,7 +51,7 @@ class Config:
     seed: int = 42
     seq_len: int = 720
     horizons: tuple = (1, 8, 16, 24)
-    epochs: int = 5
+    epochs: int = 10
     batch_size: int = 256
     tb_seg_len: int = 24
     tb_basis_num: int = 6

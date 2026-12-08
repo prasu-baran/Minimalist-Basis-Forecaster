@@ -203,7 +203,7 @@ def draw_publication_loss_image(path, model, horizon, train_raw, val_raw):
     label_font = get_font(13)
     tick_font = get_font(11)
 
-    title = f"{model} 5-Epoch Training and Validation Loss | {horizon}h Forecast"
+    title = f"{model} {len(train_points)}-Epoch Training and Validation Loss | {horizon}h Forecast"
     subtitle = "EMA-smoothed from logged losses (alpha=0.10); broken y-axis highlights both loss ranges"
     title_box = draw.textbbox((0, 0), title, font=title_font)
     subtitle_box = draw.textbbox((0, 0), subtitle, font=subtitle_font)
@@ -318,7 +318,7 @@ def draw_single_panel_loss_image(path, model, horizon, train_raw, val_raw):
     label_font = get_font(13)
     tick_font = get_font(11)
 
-    title = f"{model} 5-Epoch Training and Validation Loss | {horizon}h Forecast"
+    title = f"{model} {len(train_points)}-Epoch Training and Validation Loss | {horizon}h Forecast"
     subtitle = "EMA-smoothed from logged losses (alpha=0.10); single shared y-axis"
     title_box = draw.textbbox((0, 0), title, font=title_font)
     subtitle_box = draw.textbbox((0, 0), subtitle, font=subtitle_font)

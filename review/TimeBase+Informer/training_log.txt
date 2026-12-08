@@ -1,0 +1,170 @@
+{
+  "config": {
+    "csv_path": "Load House 1.csv",
+    "results_dir": "results",
+    "seed": 42,
+    "seq_len": 720,
+    "horizons": [
+      1,
+      8,
+      16,
+      24
+    ],
+    "epochs": 10,
+    "batch_size": 256,
+    "tb_seg_len": 24,
+    "tb_basis_num": 6,
+    "orth_lambda": 0.02,
+    "timebase_lr": 0.001,
+    "informer_lr": 0.0003,
+    "hybrid_timebase_lr": 8e-05,
+    "gate_lr": 0.0005,
+    "gate_init": -1.5,
+    "weight_decay": 0.0001,
+    "d_model": 32,
+    "n_heads": 4,
+    "d_ff": 96,
+    "dropout": 0.1,
+    "encoder_layers": 1,
+    "conv_stride": 12,
+    "distill": true,
+    "num_workers": 0,
+    "grad_clip": 1.0,
+    "save_prediction_windows": 256
+  },
+  "device": "cpu",
+  "hourly_points": 27769,
+  "train_points": 19438,
+  "val_points": 2777,
+  "test_points": 5554,
+  "train_range": [
+    "2021-03-01 00:00:00",
+    "2023-05-19 21:00:00"
+  ],
+  "val_range": [
+    "2023-05-19 22:00:00",
+    "2023-09-12 14:00:00"
+  ],
+  "test_range": [
+    "2023-09-12 15:00:00",
+    "2024-05-01 00:00:00"
+  ],
+  "scaler_mean": 0.33197417855262756,
+  "scaler_std": 0.43655332922935486
+}
+
+Training TimeBase | horizon=1h | params=193
+Epoch 01/10 train=0.871798 val=0.321860 train_mse=0.866363 val_mse=0.315803
+Epoch 02/10 train=0.754959 val=0.300703 train_mse=0.748883 val_mse=0.294521
+Epoch 03/10 train=0.725361 val=0.295990 train_mse=0.719445 val_mse=0.289943
+Epoch 04/10 train=0.713394 val=0.294715 train_mse=0.707585 val_mse=0.289023
+Epoch 05/10 train=0.708645 val=0.294698 train_mse=0.702980 val_mse=0.289112
+Epoch 06/10 train=0.706514 val=0.294204 train_mse=0.700949 val_mse=0.288705
+Epoch 07/10 train=0.704827 val=0.294239 train_mse=0.699318 val_mse=0.288732
+Epoch 08/10 train=0.704217 val=0.294335 train_mse=0.698702 val_mse=0.288860
+Epoch 09/10 train=0.703839 val=0.294237 train_mse=0.698336 val_mse=0.288788
+Epoch 10/10 train=0.703631 val=0.294242 train_mse=0.698144 val_mse=0.288800
+
+Training TimeBase+Informer | horizon=1h | params=17475
+Epoch 01/10 train=0.701854 val=0.292349 train_mse=0.696338 val_mse=0.286828 | gate=0.1862
+Epoch 02/10 train=0.694568 val=0.293534 train_mse=0.689019 val_mse=0.287999 | gate=0.1893
+Epoch 03/10 train=0.690933 val=0.290687 train_mse=0.685348 val_mse=0.285119 | gate=0.1907
+Epoch 04/10 train=0.687789 val=0.292084 train_mse=0.682186 val_mse=0.286487 | gate=0.1919
+Epoch 05/10 train=0.686623 val=0.292047 train_mse=0.681003 val_mse=0.286432 | gate=0.1925
+Epoch 06/10 train=0.685530 val=0.291100 train_mse=0.679886 val_mse=0.285484 | gate=0.1929
+Epoch 07/10 train=0.685509 val=0.291208 train_mse=0.679875 val_mse=0.285595 | gate=0.1931
+Epoch 08/10 train=0.684708 val=0.291423 train_mse=0.679070 val_mse=0.285807 | gate=0.1933
+Epoch 09/10 train=0.683791 val=0.291080 train_mse=0.678150 val_mse=0.285463 | gate=0.1934
+Epoch 10/10 train=0.684040 val=0.290984 train_mse=0.678400 val_mse=0.285367 | gate=0.1934
+
+Training TimeBase | horizon=8h | params=193
+Epoch 01/10 train=0.896740 val=0.307305 train_mse=0.892616 val_mse=0.303630
+Epoch 02/10 train=0.735244 val=0.293737 train_mse=0.731315 val_mse=0.291077
+Epoch 03/10 train=0.708208 val=0.292006 train_mse=0.704825 val_mse=0.289463
+Epoch 04/10 train=0.702631 val=0.291283 train_mse=0.699370 val_mse=0.288747
+Epoch 05/10 train=0.701582 val=0.290971 train_mse=0.698370 val_mse=0.288471
+Epoch 06/10 train=0.701047 val=0.291253 train_mse=0.697873 val_mse=0.288760
+Epoch 07/10 train=0.700877 val=0.291237 train_mse=0.697725 val_mse=0.288751
+Epoch 08/10 train=0.700694 val=0.291022 train_mse=0.697549 val_mse=0.288550
+Epoch 09/10 train=0.700476 val=0.291062 train_mse=0.697348 val_mse=0.288590
+Epoch 10/10 train=0.700345 val=0.291090 train_mse=0.697212 val_mse=0.288618
+
+Training TimeBase+Informer | horizon=8h | params=18154
+Epoch 01/10 train=0.698610 val=0.288417 train_mse=0.695433 val_mse=0.285918 | gate=0.1878
+Epoch 02/10 train=0.690943 val=0.288231 train_mse=0.687752 val_mse=0.285731 | gate=0.1925
+Epoch 03/10 train=0.687373 val=0.289637 train_mse=0.684174 val_mse=0.287138 | gate=0.1945
+Epoch 04/10 train=0.686113 val=0.288174 train_mse=0.682910 val_mse=0.285680 | gate=0.1958
+Epoch 05/10 train=0.685119 val=0.287178 train_mse=0.681925 val_mse=0.284688 | gate=0.1965
+Epoch 06/10 train=0.684643 val=0.288540 train_mse=0.681452 val_mse=0.286055 | gate=0.1970
+Epoch 07/10 train=0.683681 val=0.286717 train_mse=0.680492 val_mse=0.284235 | gate=0.1976
+Epoch 08/10 train=0.683208 val=0.288473 train_mse=0.680023 val_mse=0.285993 | gate=0.1977
+Epoch 09/10 train=0.683026 val=0.287813 train_mse=0.679841 val_mse=0.285333 | gate=0.1979
+Epoch 10/10 train=0.682956 val=0.287838 train_mse=0.679773 val_mse=0.285358 | gate=0.1979
+
+Training TimeBase | horizon=16h | params=193
+Epoch 01/10 train=0.856719 val=0.306787 train_mse=0.852218 val_mse=0.303136
+Epoch 02/10 train=0.730519 val=0.291755 train_mse=0.726538 val_mse=0.288594
+Epoch 03/10 train=0.707383 val=0.291830 train_mse=0.703764 val_mse=0.288716
+Epoch 04/10 train=0.702949 val=0.292112 train_mse=0.699455 val_mse=0.289058
+Epoch 05/10 train=0.701771 val=0.292054 train_mse=0.698354 val_mse=0.289027
+Epoch 06/10 train=0.701532 val=0.291591 train_mse=0.698158 val_mse=0.288612
+Epoch 07/10 train=0.701166 val=0.291797 train_mse=0.697820 val_mse=0.288831
+Epoch 08/10 train=0.700962 val=0.291645 train_mse=0.697635 val_mse=0.288691
+Epoch 09/10 train=0.700899 val=0.291683 train_mse=0.697582 val_mse=0.288734
+Epoch 10/10 train=0.700761 val=0.291716 train_mse=0.697453 val_mse=0.288768
+
+Training TimeBase+Informer | horizon=16h | params=18930
+Epoch 01/10 train=0.707623 val=0.289790 train_mse=0.703929 val_mse=0.286641 | gate=0.1887
+Epoch 02/10 train=0.698050 val=0.289041 train_mse=0.694381 val_mse=0.285899 | gate=0.1924
+Epoch 03/10 train=0.694524 val=0.288770 train_mse=0.690864 val_mse=0.285633 | gate=0.1944
+Epoch 04/10 train=0.692615 val=0.289439 train_mse=0.688975 val_mse=0.286308 | gate=0.1956
+Epoch 05/10 train=0.690553 val=0.288350 train_mse=0.686922 val_mse=0.285222 | gate=0.1965
+Epoch 06/10 train=0.689384 val=0.288229 train_mse=0.685769 val_mse=0.285105 | gate=0.1972
+Epoch 07/10 train=0.688767 val=0.288907 train_mse=0.685157 val_mse=0.285784 | gate=0.1975
+Epoch 08/10 train=0.688224 val=0.288753 train_mse=0.684621 val_mse=0.285631 | gate=0.1977
+Epoch 09/10 train=0.687830 val=0.288917 train_mse=0.684230 val_mse=0.285796 | gate=0.1978
+Epoch 10/10 train=0.687590 val=0.288783 train_mse=0.683990 val_mse=0.285662 | gate=0.1978
+
+Training TimeBase | horizon=24h | params=193
+Epoch 01/10 train=0.768453 val=0.291902 train_mse=0.764213 val_mse=0.288915
+Epoch 02/10 train=0.711009 val=0.290620 train_mse=0.706821 val_mse=0.287731
+Epoch 03/10 train=0.703584 val=0.291059 train_mse=0.699559 val_mse=0.288234
+Epoch 04/10 train=0.702390 val=0.290651 train_mse=0.698479 val_mse=0.287983
+Epoch 05/10 train=0.702026 val=0.290517 train_mse=0.698230 val_mse=0.287847
+Epoch 06/10 train=0.701813 val=0.290397 train_mse=0.698065 val_mse=0.287810
+Epoch 07/10 train=0.701625 val=0.290885 train_mse=0.697933 val_mse=0.288324
+Epoch 08/10 train=0.701500 val=0.291021 train_mse=0.697849 val_mse=0.288447
+Epoch 09/10 train=0.701384 val=0.290888 train_mse=0.697724 val_mse=0.288342
+Epoch 10/10 train=0.701321 val=0.290860 train_mse=0.697676 val_mse=0.288320
+
+Training TimeBase+Informer | horizon=24h | params=19706
+Epoch 01/10 train=0.702789 val=0.289272 train_mse=0.698680 val_mse=0.286426 | gate=0.1881
+Epoch 02/10 train=0.698104 val=0.288487 train_mse=0.694021 val_mse=0.285630 | gate=0.1909
+Epoch 03/10 train=0.695604 val=0.288900 train_mse=0.691512 val_mse=0.286063 | gate=0.1930
+Epoch 04/10 train=0.693868 val=0.287601 train_mse=0.689792 val_mse=0.284752 | gate=0.1944
+Epoch 05/10 train=0.692839 val=0.287730 train_mse=0.688779 val_mse=0.284899 | gate=0.1952
+Epoch 06/10 train=0.691761 val=0.288240 train_mse=0.687705 val_mse=0.285416 | gate=0.1958
+Epoch 07/10 train=0.691328 val=0.287804 train_mse=0.687285 val_mse=0.284990 | gate=0.1962
+Epoch 08/10 train=0.690981 val=0.287917 train_mse=0.686952 val_mse=0.285109 | gate=0.1965
+Epoch 09/10 train=0.690620 val=0.287720 train_mse=0.686590 val_mse=0.284912 | gate=0.1966
+Epoch 10/10 train=0.690636 val=0.287758 train_mse=0.686607 val_mse=0.284950 | gate=0.1966
+
+Final test metrics
+TimeBase           h= 1 MAE=0.374747 MSE=0.313304 RMSE=0.559735 best_val_mse=0.288705 params=193
+TimeBase+Informer  h= 1 MAE=0.371439 MSE=0.306574 RMSE=0.553691 best_val_mse=0.285119 params=17475
+TimeBase           h= 8 MAE=0.373656 MSE=0.312742 RMSE=0.559234 best_val_mse=0.288471 params=193
+TimeBase+Informer  h= 8 MAE=0.372492 MSE=0.306334 RMSE=0.553474 best_val_mse=0.284235 params=18154
+TimeBase           h=16 MAE=0.378979 MSE=0.318984 RMSE=0.564787 best_val_mse=0.288594 params=193
+TimeBase+Informer  h=16 MAE=0.374732 MSE=0.308280 RMSE=0.555230 best_val_mse=0.285105 params=18930
+TimeBase           h=24 MAE=0.375161 MSE=0.312502 RMSE=0.559019 best_val_mse=0.287731 params=193
+TimeBase+Informer  h=24 MAE=0.373456 MSE=0.308625 RMSE=0.555540 best_val_mse=0.284752 params=19706
+
+Improvement summary
+h= 1 MAE improvement=0.003308 (0.88%) | MSE improvement=0.006730 (2.15%)
+h= 8 MAE improvement=0.001165 (0.31%) | MSE improvement=0.006409 (2.05%)
+h=16 MAE improvement=0.004247 (1.12%) | MSE improvement=0.010704 (3.36%)
+h=24 MAE improvement=0.001705 (0.45%) | MSE improvement=0.003877 (1.24%)
+
+Saved all artifacts to: results
+
+real	7m39.890s

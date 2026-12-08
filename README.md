@@ -383,3 +383,85 @@ Therefore, the repository documents both the selection logic and the extension e
 - Informer is the justified encoder choice from the baseline stage.
 - TimeBase+Informer is the main TimeBase encoder extension.
 - TimeBase+PMFormer is the stronger follow-up experiment motivated by PMFormer's claimed improvements over Informer-family models.
+
+
+## Review Phase
+
+The results in the sections above were obtained by training the TimeBase extensions for **5 epochs**. After faculty review, `TimeBase+Informer` and `TimeBase+PMFormer` were retrained for **10 epochs** with the same data split, seed (42), sequence length (720 hours) and horizons (1h, 8h, 16h, 24h). The sections above are kept unchanged as the 5-epoch record; this section reports the new 10-epoch results.
+
+### 10-Epoch Test Results
+
+| Model | Horizon | MSE | MAE | R2 | RMSE | MAPE (%) | MSLE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TimeBase | 1h | 0.3133 | 0.3747 | 0.2548 | 0.5597 | 147.90 | 0.0869 |
+| TimeBase | 8h | 0.3127 | 0.3737 | 0.2567 | 0.5592 | 146.22 | 0.0867 |
+| TimeBase | 16h | 0.3190 | 0.3790 | 0.2426 | 0.5648 | 149.26 | 0.0881 |
+| TimeBase | 24h | 0.3125 | 0.3752 | 0.2587 | 0.5590 | 149.07 | 0.0872 |
+| TimeBase+Informer | 1h | 0.3066 | 0.3714 | 0.2708 | 0.5537 | 145.87 | 0.0851 |
+| TimeBase+Informer | 8h | 0.3063 | 0.3725 | 0.2720 | 0.5535 | 145.72 | 0.0855 |
+| TimeBase+Informer | 16h | 0.3083 | 0.3747 | 0.2680 | 0.5552 | 147.84 | 0.0861 |
+| TimeBase+Informer | 24h | 0.3086 | 0.3735 | 0.2679 | 0.5555 | 147.28 | 0.0862 |
+| TimeBase+PMFormer | 1h | **0.2062** | **0.2930** | **0.5096** | **0.4541** | **108.74** | **0.0558** |
+| TimeBase+PMFormer | 8h | **0.2874** | **0.3621** | **0.3170** | **0.5361** | **142.21** | **0.0795** |
+| TimeBase+PMFormer | 16h | **0.2991** | **0.3679** | **0.2899** | **0.5469** | **142.96** | **0.0828** |
+| TimeBase+PMFormer | 24h | **0.3045** | **0.3712** | **0.2775** | **0.5518** | **145.55** | **0.0846** |
+
+Notes:
+
+- Metrics are computed on the test set in the original kW scale. MSE, MAE and RMSE come from each run's `metrics.csv`; R2, MAPE and MSLE are computed from the saved test predictions.
+- MAPE excludes test points with actual load below 0.01 kW. It is high because many hourly household loads are close to zero.
+- Each run trains its own TimeBase baseline. The TimeBase rows above are from the TimeBase+Informer run; the baseline trained in the TimeBase+PMFormer run differs by at most 0.006 MSE (see [review/TimeBase+PMFormer/metrics.csv](review/TimeBase+PMFormer/metrics.csv)). Improvements below compare each hybrid with the baseline from its own run.
+
+### Improvement over TimeBase: 5 Epochs vs 10 Epochs
+
+| Horizon | Informer Val Gain (5 ep) | Informer Val Gain (10 ep) | Informer Test MSE Gain (10 ep) | PMFormer Val Gain (5 ep) | PMFormer Val Gain (10 ep) | PMFormer Test MSE Gain (10 ep) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1h | 11.73% | 1.11% | 2.15% | 18.18% | 22.55% | 34.19% |
+| 8h | 11.73% | 1.12% | 2.05% | 15.48% | 4.58% | 7.79% |
+| 16h | 11.86% | 1.01% | 3.36% | 15.62% | 3.19% | 4.45% |
+| 24h | 14.82% | 1.07% | 1.24% | 18.45% | 2.95% | 2.65% |
+
+Validation gain is the reduction in final-epoch validation loss relative to TimeBase. 5-epoch values are taken from the Final Validation Comparison section above.
+
+### 5-Epoch vs 10-Epoch Test Metrics
+
+| Model | Horizon | MSE (5 ep) | MSE (10 ep) | MAE (5 ep) | MAE (10 ep) | R2 (5 ep) | R2 (10 ep) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TimeBase | 1h | 0.311 | 0.3133 | 0.381 | 0.3747 | 0.2602 | 0.2548 |
+| TimeBase | 8h | 0.312 | 0.3127 | 0.378 | 0.3737 | 0.2585 | 0.2567 |
+| TimeBase | 16h | 0.314 | 0.3190 | 0.373 | 0.3790 | 0.2544 | 0.2426 |
+| TimeBase | 24h | 0.315 | 0.3125 | 0.375 | 0.3752 | 0.2527 | 0.2587 |
+| TimeBase+Informer | 1h | 0.194 | 0.3066 | 0.281 | 0.3714 | 0.5385 | 0.2708 |
+| TimeBase+Informer | 8h | 0.283 | 0.3063 | 0.360 | 0.3725 | 0.3274 | 0.2720 |
+| TimeBase+Informer | 16h | 0.295 | 0.3083 | 0.362 | 0.3747 | 0.2995 | 0.2680 |
+| TimeBase+Informer | 24h | 0.309 | 0.3086 | 0.370 | 0.3735 | 0.2670 | 0.2679 |
+| TimeBase+PMFormer | 1h | 0.188 | 0.2062 | 0.280 | 0.2930 | 0.5528 | 0.5096 |
+| TimeBase+PMFormer | 8h | 0.279 | 0.2874 | 0.355 | 0.3621 | 0.3369 | 0.3170 |
+| TimeBase+PMFormer | 16h | 0.303 | 0.2991 | 0.368 | 0.3679 | 0.2806 | 0.2899 |
+| TimeBase+PMFormer | 24h | 0.309 | 0.3045 | 0.382 | 0.3712 | 0.2670 | 0.2775 |
+
+5-epoch values are taken from the TimeBase Extension Results section above.
+
+### Review Observations
+
+- Both TimeBase extensions outperform TimeBase at every horizon on all test metrics and on final validation loss.
+- `TimeBase+PMFormer` is the best model at all four horizons. The largest gain is at 1h, where test MSE drops from 0.3133 to 0.2062 and R2 roughly doubles (0.2548 to 0.5096).
+- After 10 epochs, `TimeBase+Informer` improves on TimeBase by about 1% in validation loss and 1.2% to 3.4% in test MSE, smaller than the gain reported for 5 epochs.
+- For both hybrids, the gain over TimeBase decreases as the forecast horizon increases.
+- TimeBase itself is stable between the 5-epoch and 10-epoch runs (test MSE about 0.31 in both).
+
+### Review Files
+
+| Folder | Contents |
+|---|---|
+| [review/TimeBase+Informer](review/TimeBase+Informer) | `metrics.csv`, `comparison.csv`, `epoch_log.csv`, `run_metadata.json`, `training_log.txt`, loss curves for each horizon, MSE/MAE comparison plots, `predictions/` (test prediction arrays) |
+| [review/TimeBase+PMFormer](review/TimeBase+PMFormer) | Same structure as above for the TimeBase+PMFormer run |
+
+Loss-curve plots:
+
+| Model | 1h | 8h | 16h | 24h |
+|---|---|---|---|---|
+| TimeBase (Informer run) | [plot](review/TimeBase+Informer/timebase_1h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_8h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_16h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_24h_loss_curve.png) |
+| TimeBase+Informer | [plot](review/TimeBase+Informer/timebase_informer_1h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_informer_8h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_informer_16h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_informer_24h_loss_curve.png) |
+| TimeBase (PMFormer run) | [plot](review/TimeBase+PMFormer/timebase_1h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_8h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_16h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_24h_loss_curve.png) |
+| TimeBase+PMFormer | [plot](review/TimeBase+PMFormer/timebase_pmformer_1h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_pmformer_8h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_pmformer_16h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_pmformer_24h_loss_curve.png) |

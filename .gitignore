@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local-only files (not part of the published project)
+/2176_TimeBase_The_Power_of_Min.pdf
+/BandAttention__*
+/paper/
