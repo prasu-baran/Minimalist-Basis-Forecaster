@@ -456,12 +456,3 @@ Validation gain is the reduction in final-epoch validation loss relative to Time
 |---|---|
 | [review/TimeBase+Informer](review/TimeBase+Informer) | `metrics.csv`, `comparison.csv`, `epoch_log.csv`, `run_metadata.json`, `training_log.txt`, loss curves for each horizon, MSE/MAE comparison plots, `predictions/` (test prediction arrays) |
 | [review/TimeBase+PMFormer](review/TimeBase+PMFormer) | Same structure as above for the TimeBase+PMFormer run |
-
-Loss-curve plots:
-
-| Model | 1h | 8h | 16h | 24h |
-|---|---|---|---|---|
-| TimeBase (Informer run) | [plot](review/TimeBase+Informer/timebase_1h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_8h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_16h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_24h_loss_curve.png) |
-| TimeBase+Informer | [plot](review/TimeBase+Informer/timebase_informer_1h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_informer_8h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_informer_16h_loss_curve.png) | [plot](review/TimeBase+Informer/timebase_informer_24h_loss_curve.png) |
-| TimeBase (PMFormer run) | [plot](review/TimeBase+PMFormer/timebase_1h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_8h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_16h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_24h_loss_curve.png) |
-| TimeBase+PMFormer | [plot](review/TimeBase+PMFormer/timebase_pmformer_1h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_pmformer_8h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_pmformer_16h_loss_curve.png) | [plot](review/TimeBase+PMFormer/timebase_pmformer_24h_loss_curve.png) |
